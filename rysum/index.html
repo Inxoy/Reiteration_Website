@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rysum Pipe Organ Plugin — Reiteration</title>
-<meta name="description" content="A plugin built from close recordings of the pipes of the 1442 Rysum organ – in development.">
+<meta name="description" content="A free, open-source organ plugin built from close recordings of the pipes of the 1442 Rysum organ – VST3 and standalone app.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reiteration">
 <meta property="og:title" content="Rysum Pipe Organ Plugin — Reiteration">
-<meta property="og:description" content="A plugin built from close recordings of the pipes of the 1442 Rysum organ – in development.">
+<meta property="og:description" content="A free, open-source organ plugin built from close recordings of the pipes of the 1442 Rysum organ – VST3 and standalone app.">
 <meta property="og:url" content="https://reiteration.de/rysum/">
 <meta property="og:image" content="https://reiteration.de/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,16 @@
 <link rel="canonical" href="https://reiteration.de/rysum/">
 <link rel="icon" href="../img/logo.jpg">
 <link rel="stylesheet" href="../assets/site.css">
-<style>#bg{background-image:url(../img/bg.jpg)}</style>
+<style>#bg{background-image:url(../img/bg.jpg)}
+/* DOWNLOAD-Abschnitt */
+.get .big{font-size:clamp(34px,5vw,62px);line-height:1.15;margin:0 0 .5em}
+.get .big a{padding-bottom:.08em;background-size:100% 9px}
+.get ul{list-style:none;margin:0 0 1.2em;padding:0}
+.get li{background:var(--rule) left top/100% 8px no-repeat;padding:.7em 0 .6em}
+.get li:last-child{background:var(--rule) left top/100% 8px no-repeat,var(--rule2) left bottom/100% 8px no-repeat}
+.get li b{font-weight:400;font-style:normal;letter-spacing:.04em}
+.get .small{font-size:.72em;color:var(--dim);line-height:1.6}
+</style>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/organ.js" defer></script>
 </head>
@@ -28,21 +37,37 @@
   <header class="hero small">
     <a class="crumb" href="../">← Reiteration</a>
     <div class="brand"><img class="logo" id="eye" src="../img/logo.jpg" alt="Reiteration logo"><div id="eyemsg" role="status" hidden>Stop clicking my eye</div><h1 data-r>Rysum Pipe Organ Plugin</h1></div>
-    <div class="sub">plugin &nbsp;/&nbsp; in development</div>
+    <div class="sub">plugin &nbsp;/&nbsp; free &nbsp;/&nbsp; open source</div>
   </header>
 
   <section class="about" id="plugin">
     <div class="lab">the plugin</div>
-    <p>Rysum is an organ plugin (VST3 and standalone app) built from close recordings of the individual pipes of the 1442 organ in Rysum, one of the oldest playable organs in the world. It has seven stops on one manual, a short octave from C/E to a″ (41 keys) and the original quarter-comma meantone tuning. An eighth stop, a Praestant 16′, is made from the Praestant 8′ samples played an octave lower.</p>
+    <p>Rysum is a free, open-source organ plugin (VST3 and standalone app) built from close recordings of the individual pipes of the 1442 organ in Rysum, one of the oldest playable organs in the world. It has seven stops on one manual, a short octave from C/E to a″ (41 keys) and the original quarter-comma meantone tuning. An eighth stop, a Praestant 16′, is made from the Praestant 8′ samples played an octave lower.</p>
+  </section>
+
+  <!-- DOWNLOAD: Links zu GitHub. Neue Version = nichts ändern, der Link zeigt immer auf die Releases-Seite -->
+  <section class="about get" id="download">
+    <div class="lab">download &nbsp;·&nbsp; free</div>
+    <p class="big"><a href="https://github.com/Inxoy/rysum/releases" target="_blank" rel="noopener">Download Rysum</a></p>
+    <p>The finished builds for Windows are on the releases page on GitHub:</p>
+    <ul>
+      <li><b>Rysum</b> – the plugin (VST3), the standalone app and the organ’s samples, in one zip.</li>
+      <li><b>Rysum Konzert</b> – the app for listening to a concert, and the same listener as a VST3 for venues that decode Ambisonics themselves.</li>
+      <li><b>Mac</b> – no finished build yet. The code builds on macOS; <a href="https://github.com/Inxoy/rysum/blob/main/docs/MAC_BUILD.md" target="_blank" rel="noopener">the guide</a> is in the repository.</li>
+    </ul>
+    <p class="small">The builds are not signed, so Windows may ask before the first start (“More info” → “Run anyway”). Player and listeners of a concert need the same release. The interface is in English and German. The source code is open under the AGPL-3.0 license at <a href="https://github.com/Inxoy/rysum" target="_blank" rel="noopener">github.com/Inxoy/rysum</a>. The recordings of the organ are not part of it, and all rights to them are reserved.</p>
   </section>
 
   <!-- PLUGIN-SCREENSHOTS: Datei nach img/web/ legen und hier eine Zeile wie unten ergänzen (data-cap = Titel in der Großansicht) -->
   <section class="gal shots" id="screens" aria-label="plugin screenshots">
     <figure class="ph shot first" data-fixed><img alt="Rysum plugin, console page: the stop knobs of eight stops and the Vox humana, key and release clicks, degradation controls, output level, scenes and keyboard" data-cap="Console" src="../img/web/rysum-plugin-spieltisch.jpg" width="1280" height="720" loading="lazy"><figcaption>console</figcaption></figure>
+    <figure class="ph shot" data-fixed><img alt="Rysum plugin, organ page: a photo of the front pipes, the history of the Rysum organ, its rebuilds, its stops and two of its stop labels" data-cap="The organ" src="../img/web/rysum-plugin-orgel.jpg" width="1280" height="720" loading="lazy"><figcaption>the organ</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, automation page: a brightness gesture that spreads through the room from pipe to pipe, with the plan of its spreading front, above lanes for wind, air, a stop and Doppler" data-cap="Verlauf (automation)" src="../img/web/rysum-plugin-verlauf.jpg" width="1280" height="720" loading="lazy"><figcaption>verlauf</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, space page: top view with every pipe as a point, arrangement and movement controls" data-cap="Space" src="../img/web/rysum-plugin-raum.jpg" width="1280" height="720" loading="lazy"><figcaption>space</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, hall page: four rooms with floor plans, Lucier mode with its resonances, room size, surfaces and listener" data-cap="Hall and Lucier" src="../img/web/rysum-plugin-saal.jpg" width="1280" height="720" loading="lazy"><figcaption>hall and lucier</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, sound page: tuning, reference tone, MIDI, freeze, two loudspeakers, stop wind, tremulant, distance and Doppler, binaural headphones" data-cap="Sound" src="../img/web/rysum-plugin-klang.jpg" width="1280" height="720" loading="lazy"><figcaption>sound</figcaption></figure>
+    <figure class="ph shot" data-fixed><img alt="Rysum plugin, hex keyboard: 31-tone equal temperament as a field of coloured hexagons labelled with note names and cents, with layout, colour and controller settings" data-cap="Hex keyboard" src="../img/web/rysum-plugin-hex.jpg" width="1280" height="720" loading="lazy"><figcaption>hex keyboard</figcaption></figure>
+    <figure class="ph shot" data-fixed><img alt="Rysum plugin, audio input: the top view with all pipes as dots and a stereo input travelling on a drawn path around the listener, with its level, direction, height, distance and circling" data-cap="Audio input" src="../img/web/rysum-plugin-eingang.jpg" width="1280" height="720" loading="lazy"><figcaption>audio input</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, effects page: own noises, tracker path, crackle, wind leaks, spread overtones and wandering echoes" data-cap="Effects" src="../img/web/rysum-plugin-effekte.jpg" width="1280" height="720" loading="lazy"><figcaption>effects</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, living organ tab: bellows, pallets, a walking listener, sympathetic pipes, wear, collisions, pure tuning and a Tonnetz walker" data-cap="The living organ" src="../img/web/rysum-plugin-lebendige-orgel.jpg" width="1280" height="720" loading="lazy"><figcaption>the living organ</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="Rysum plugin, output stage: a three-band EQ with its curve and a compressor with its soft-knee curve" data-cap="Output EQ and compressor" src="../img/web/rysum-plugin-summe.jpg" width="1280" height="720" loading="lazy"><figcaption>output stage</figcaption></figure>
@@ -65,24 +90,28 @@
     <figure class="ph shot" data-fixed><img alt="The hall in 3D with curtains as walls, the pipes hanging in a dark, soft room" data-cap="Curtain walls" src="../img/web/rysum-3d-vorhang.jpg" width="1280" height="720" loading="lazy"><figcaption>curtain walls</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="The hall in 3D: twelve chosen pipes set up in a row close in front of the listener, two of them glowing" data-cap="Pipes set up in a row" src="../img/web/rysum-3d-reihe.jpg" width="1280" height="760" loading="lazy"><figcaption>a row of pipes</figcaption></figure>
     <figure class="ph shot" data-fixed><img alt="The hall in 3D with the audience on: a QR code for phones in the corner, and the pipes of two phones marked with coloured rings" data-cap="The audience plays along" src="../img/web/rysum-3d-publikum.jpg" width="1280" height="760" loading="lazy"><figcaption>the audience</figcaption></figure>
+    <figure class="ph shot" data-fixed><img alt="The hall in 3D as a 360 degree picture: a tiled hall with a wooden floor and the organ pipes in a row at the far wall" data-cap="The hall as a 360° picture" src="../img/web/rysum-3d-360.jpg" width="1600" height="800" loading="lazy"><figcaption>360°</figcaption></figure>
   </section>
 
   <section class="about left" id="features">
     <div class="lab">what it does</div>
     <p><b>The sound.</b> Every stop can be pulled and pushed like the stop knobs on the organ, each with its own volume and its own wind. With less wind the pipes get quieter, flatter, duller and unsteady, and at zero they fall silent. A noise layer adds key clicks, release clicks, the sound of pulling a stop and the blower. An unstable wind supply can shake all pipes together. Notes can be held with a double strike, so both hands stay free for the controls.</p>
     <p><b>Vox humana.</b> A ninth stop that has no samples. A neural network, trained on the plugin's own sound, makes the organ sound from the held keys in whatever tuning is set. Its timbre moves through the registrations it has learned and can get brighter, breathier or wider. It can also listen to the audio input, a voice or a guitar, find up to eight notes in it and play them, on its own pipes and on the pulled stops.</p>
-    <p><b>Space.</b> Every pipe has its own place. You can drag each one around in a top view, arrange a whole stop as a ring, spiral or scatter, or draw a path with the mouse and let the pipes travel along it. The output can be stereo, Ambisonics up to fifth order, binaural for headphones, or decoded straight to a loudspeaker array, so the plugin can play a dome without any other tools.</p>
+    <p><b>Space.</b> Every pipe has its own place. You can drag each one around in a top view, arrange a whole stop as a ring, spiral or scatter, or draw a path with the mouse and let the pipes travel along it. The output can be stereo, Ambisonics up to seventh order, binaural for headphones or decoded straight to a loudspeaker array, so the plugin can play a dome without any other tools. For headphones the FABIAN dummy head of TU Berlin is built in, and your own measured HRTF can be loaded as a SOFA file.</p>
+    <p><b>Two loudspeakers.</b> A pair of speakers can carry the spatial image too: transaurally, or as a learned code that sounds the same from every seat, with left and right only as loudness and front, back, up and down as filter cues. A page called Hörschule teaches this code with the organ’s own pipes, tests it and keeps a log of each listener’s results.</p>
+    <p><b>Audio input.</b> A voice, an instrument or another track can be placed and moved in the same space as the pipes. It can ride along on the pipes of a stop or sound from wherever the player stands in the 3D hall, and everything after the pipes works on it too: the rooms, the echoes, the decay and Lucier.</p>
     <p><b>Movement.</b> Pipes can rotate, swing, drift, turn over your head or jump to new positions, at speeds up to 500 Hz, where the motion itself becomes a sound. Distance, Doppler shift and elliptical orbits are part of this.</p>
     <p><b>Rooms.</b> Load your own impulse response, for example a recording of a church, and every pipe gets its own version of the room. Or use the simulated room: a shoebox hall with mirror-image reflections for every sounding pipe, ray-traced reverb, four rooms to place stops in and sizes from chapel to cathedral. Walls, materials and listener position can be modulated, so the room can breathe while a chord is held.</p>
     <p><b>Walking through the hall.</b> The simulated hall can be opened in 3D and walked through with the keyboard and mouse, and what you hear moves with you, on headphones and in Ambisonics alike. The pipes float where they sound and glow while they play. They are bodies you can knock, carry, throw and blow about with a shockwave, and a pipe that hits a wall can play its own note. You can load your own room model, change walls to glass, wood or curtain while you walk, or go full screen. An audience can join from their phones: each phone gets one pipe to tap, swipe and drag through the room.</p>
     <p><b>Lucier.</b> A mode after Alvin Lucier's I am sitting in a room: a recording is played into the room and recorded again, generation after generation, until only the room's resonances are left. It works for a recorded piece or live, with the organ itself going through the room many times at once.</p>
-    <p><b>Tuning.</b> Besides the historical temperaments (meantone, Werckmeister III, Kirnberger III, Vallotti, Pythagorean, equal) it offers just intonation, 31-, 19- and 53-tone systems, Maqam Rast, Bohlen-Pierce and Scala files. It also follows MTS-ESP and MIDI tuning messages, so every key can have its own pitch.</p>
+    <p><b>Tuning.</b> Besides the historical temperaments (meantone, Werckmeister III, Kirnberger III, Vallotti, Pythagorean, equal) it offers just intonation, 31-, 19- and 53-tone systems, Maqam Rast, Bohlen-Pierce and Scala files. It also follows MTS-ESP and MIDI tuning messages, so every key can have its own pitch. A hexagonal keyboard after Marc Sabat’s Hexatone shows any tuning as a field of keys and can be played on a Lumatone or LinnStrument, and MPE controllers can bend, press and slide each note on its own.</p>
     <p><b>Decay.</b> A degradation section grinds each pipe or the whole output down with grain, bit depth, sample rate reduction, dropouts and unstable wind.</p>
     <p><b>Effects.</b> Sounds that make the pipes easy to place: your own recorded noises triggered by the keys, small ticks running from the console to the pipes, crackle on every sounding pipe, hissing wind leaks, overtones split off to the sides and echoes that come back from a new direction each time. Each stop can have effects of its own. A last stage on the output has an EQ and a compressor.</p>
     <p><b>The living organ.</b> The organ can also behave as one physical thing: one bellows feeds all stops and runs low when you play a lot, keys pressed slowly open their pipes slowly, silent pipes ring along when a sounding pipe hits their pitch, pipes wear out with use, held chords pull themselves into pure intervals, and a walker can wander through the Tonnetz on its own.</p>
     <p><b>Control.</b> Almost every parameter can be modulated with LFOs and envelopes or learned to a MIDI controller. Four scenes can be blended into each other, and dice buttons make random settings from gentle to wild.</p>
     <p><b>Verlauf.</b> Automation over time inside the plugin, like the automation lanes of a DAW: curves, waves and steps for any control, loops of different lengths running against each other, small changes from one pass to the next, and gestures that spread through the room from pipe to pipe. It runs on its own clock or the host's, records what you move, and comes with six pieces to start from.</p>
-    <p><b>Konzert.</b> One person plays and others listen on their own computers. No sound goes over the network, only the playing: every listener's computer plays the organ itself, from wherever that listener stands and walks in the 3D hall, on their own headphones or speakers. Listeners only need a small app.</p>
+    <p><b>Konzert.</b> One person plays and others listen on their own computers. No sound goes over the network, only the playing: every listener's computer plays the organ itself, from wherever that listener stands and walks in the 3D hall, on their own headphones or speakers. Listeners only need a small app. Over the internet the playing goes through a small relay server, with a room name and a password.</p>
+    <p><b>Patches and films.</b> Patches hold everything that makes a sound, from the stops to the positions of the pipes, and there are patches made for the 3D hall in which the pipes fly, fall, swarm and knock. The plugin can also render short films offline, frame by frame: a MIDI file played through the whole plugin while a camera moves through the hall, with sound and picture exactly in step.</p>
   </section>
   <footer>
     <span>© 2026 Reiteration</span>
@@ -92,7 +121,7 @@
 </main>
 
 <div id="lb" hidden><img id="lbi" alt=""><button id="lbp" aria-label="previous">‹</button><button id="lbn" aria-label="next">›</button><button id="lbx" aria-label="close">×</button><span id="lbt"></span><span id="lbc"></span></div>
-<nav id="nav" aria-label="quick links"><a href="../">home</a><a href="#plugin">the plugin</a><a href="#screens">pictures</a><a href="#hall3d">3d hall</a></nav>
+<nav id="nav" aria-label="quick links"><a href="../">home</a><a href="#download">download</a><a href="#screens">pictures</a><a href="#hall3d">3d hall</a></nav>
 <canvas id="trail" aria-hidden="true"></canvas>
 </body>
 </html>

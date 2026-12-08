@@ -7,7 +7,7 @@ AUFBAU
  press/index.html       Presse: Bio kurz/lang (EN/DE, mit Kopier-Knopf), Technical Rider, Pressefotos zum Download (img/press/: press-N.jpg = Ansicht, reiteration-press-N.jpg = Download, plus ZIP)
  photography/index.html        Band- & Livefotografie (Bandname per data-cap)
   hellfire/index.html           Erstes Album "There's a Hellfire beyond the Darkness of your Eyes" (rot/schwarz)
-  rysum/index.html              Rysum-Orgel-Plugin (in Entwicklung; Text + 12 Screenshots + 9 vom 3D-Saal)
+  rysum/index.html              Rysum-Orgel-Plugin (frei auf GitHub; Download-Abschnitt, Text, 14 Screenshots + 10 vom 3D-Saal)
   live/index.html               Live Performance: Haltung/Philosophie, vergangene Auftritte, Fotos, Booking
   recommendations/index.html    Empfehlungen (Spiele, Musik, Videos …)
   assets/site.css               Aussehen, für alle Seiten gemeinsam
@@ -28,7 +28,7 @@ TEXT ÄNDERN (Dateien mit Texteditor öffnen: VS Code, Notepad++ – nicht Word)
   Albumtext:      mariia-iii/index.html, Strg+F "Mariia III is an album"
   Hellfire-Text:  hellfire/index.html, Strg+F "TEXT ÜBER DAS ALBUM"
   Hellfire-Player: hellfire/index.html, Strg+F "BANDCAMP-PLAYER" – Anleitung steht dort.
-  Rysum-Plugin:   rysum/index.html, Strg+F "TEXT ÜBER DAS PLUGIN"
+  Rysum-Plugin:   rysum/index.html, Strg+F "TEXT ÜBER DAS PLUGIN"; Download-Links: Strg+F "DOWNLOAD"
   Live-Seite:     live/index.html – Absätze unter "philosophy", Auftritte unter "past performances"
                   (pro Auftritt ein <li>…</li>-Block, kopieren und anpassen)
   Empfehlungen:   recommendations/index.html, Strg+F "NEUE EMPFEHLUNG" – Vorlage zum Kopieren steht dort.
