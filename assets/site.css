@@ -17,11 +17,10 @@ a{color:inherit;text-decoration:none;background:var(--rule-u) left bottom/100% 6
 a:hover{background-image:var(--rule-hi)}
 
 /* background photo (each page sets its own image in its <style>: #bg{background-image:url(...)}) + scanlines + moving grain */
-#bg{position:fixed;inset:-4%;z-index:-3;background:center/cover no-repeat;filter:grayscale(1) brightness(.4)}
-.scan{position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px)}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:9;opacity:.2;mix-blend-mode:overlay;animation:j .9s steps(6) infinite;
+#bg{position:fixed;inset:-4%;z-index:-3;background:center/cover no-repeat;filter:grayscale(1) brightness(.4);will-change:filter}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;will-change:opacity;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px)}
+.grain{position:fixed;inset:-9%;pointer-events:none;z-index:9;opacity:.2;mix-blend-mode:overlay;will-change:transform;
 background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.4 0 0 0 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-@keyframes j{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 
 main{max-width:1400px;margin:0 auto;padding:0 5vw calc(12vh + 70px)}
@@ -57,7 +56,7 @@ h1{font:italic 400 clamp(64px,16vw,230px)/.85 var(--f);letter-spacing:-.04em;mar
 .gal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 2vw}
 .ph{margin:0 0 8vh;flex:0 0 auto;width:var(--w,30%);margin-left:var(--ml,0);margin-top:var(--mt,0);overflow:hidden;will-change:transform}
 .ph.wide{width:100%;margin-left:0}
-.ph img{display:block;width:100%;height:auto;cursor:zoom-in;filter:grayscale(1) brightness(var(--b,.5));transition:filter .6s,transform .8s}
+.ph img{display:block;width:100%;height:auto;cursor:zoom-in;filter:grayscale(1) brightness(var(--b,.5));transition:filter .6s,transform .8s;will-change:filter}
 .ph img:hover{filter:grayscale(1) brightness(1.1);transform:scale(1.03)}
 .ph,.org,.feather{--fe:17%;position:relative;
   -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent);
@@ -217,4 +216,18 @@ body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 /* performance: fixed layers get their own compositing layer, the gauge never changes width */
 #wind .wg{display:inline-block;width:12ch;overflow:hidden;white-space:nowrap}
 .ph{contain:layout paint}
-@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+
+
+/* ===== shared fixed layers ===== */
+/* Hellfire: the burning page (canvas, drawn small and stretched) */
+#burn{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+/* page change: a short fall into the dark, the sound goes on */
+#veil{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .45s ease-out;
+  background:var(--noise) 0 0/170px 170px,#030303}
+.going #veil{opacity:1;transition:opacity .24s ease-in}
+
+/* ===== Mysterii Paschalis on the start page, Holy Week to the Sunday after Easter ===== */
+.paschal{margin-top:16vh;max-width:900px}
+.paschal .pt{margin:0;font:italic 400 clamp(40px,7vw,104px)/1 var(--f);letter-spacing:-.02em;text-shadow:0 0 14px #000}
+.paschal .ps{margin:1.2rem 0 1.6rem;font:italic 400 clamp(19px,1.8vw,24px)/1.5 var(--f);color:var(--fg);text-shadow:0 0 10px #000}
+.paschal .bc{display:flex}

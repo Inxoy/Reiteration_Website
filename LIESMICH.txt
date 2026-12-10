@@ -44,6 +44,10 @@ FOTOS
   Größe, Versatz, Vignette und Parallax kommen automatisch. Anklicken = volle Ansicht + das Foto wird als Orgel-Partitur gespielt,
   nochmal klicken = Zoom, Pfeiltasten/Wischen = nächstes Bild, Esc = schließen. Jede Galerie wird für sich durchgeblättert.
   Die großen Originale werden nicht zu GitHub hochgeladen (siehe .gitignore).
+  KLEINE KOPIEN: Nach neuen Fotos einmal im Website-Ordner ausführen:   python tools/small-copies.py
+  Das legt kleinere Kopien in img/w560/ und img/w960/ an und trägt sie (srcset) in die Galerien ein. Der Browser lädt dann
+  je nach Bildschirm die kleinste noch scharfe Kopie, die Großansicht zeigt weiter das volle Foto.
+  Ohne diesen Schritt funktioniert alles genauso, das neue Foto lädt nur in voller Größe. (Braucht Pillow: python -m pip install pillow)
 
 HINTERGRÜNDE
   Jede Seite hat oben im <style> eine Zeile #bg{background-image:url(...)} – dort das Bild tauschen.
@@ -113,3 +117,30 @@ TEMPO / LEISTUNG
   - Die Linien- und Körnungs-Texturen sind kleine Bilder in img/ui (vorher live gerechnet, das hat beim Scrollen gebremst).
     Sie werden mit /img/ui/… eingebunden und erscheinen deshalb nur online bzw. über einen lokalen Server.
   - Die Orgel-Schleife läuft nur schnell, wenn etwas klingt oder sich der Wind ändert, und pausiert in verborgenen Tabs.
+  - Die Körnung springt per site.js nur ca. 7-mal pro Sekunde (vorher lief eine CSS-Animation, die 60 Bilder pro Sekunde erzwang),
+    und die Ebene ist nur noch etwas größer als der Bildschirm statt viermal so groß.
+  - Hintergrund und Fotos haben will-change:filter: Helligkeit und Kontrast beim Scrollen rechnet dann die Grafikkarte,
+    statt das Bild jedes Mal neu zu malen.
+  - Die Cursor-Spur löscht nur die Stelle, an der sie gerade war, nicht den ganzen Bildschirm.
+
+SEITENWECHSEL OHNE NEULADEN (assets/site.js, ganz unten "page changes")
+  Ein Klick auf einen Link zu einer anderen Seite der Website lädt nicht neu: die neue Seite wird geholt und eingesetzt,
+  Klang und Wind-Kasten bleiben. Klingende Pfeifen klingen deshalb ohne Pause durch den Seitenwechsel.
+  Zurück/Vorwärts im Browser funktioniert, die Scrollposition wird gemerkt. Geht etwas schief (oder ist die Seite direkt
+  aus dem Ordner geöffnet), lädt der Browser die Seite einfach ganz normal.
+  Für dich heißt das: Seiten wie bisher bearbeiten. Eigene <script>-Blöcke in einer Seite laufen auch nach einem Seitenwechsel.
+  In site.js sind Teile, die für jede Seite neu laufen, mit Page.add(...) eingetragen.
+
+HELLFIRE BRENNT
+  Auf der Hellfire-Seite brennt der Hintergrund beim Scrollen vom Rand her an: verkohlt, glühende Kante, braune Versengung.
+  Ausgelöst durch data-burn im <html>-Tag von hellfire/index.html (auf jeder anderen Seite würde es dort auch brennen).
+
+MYSTERII PASCHALIS ZU OSTERN
+  Von Palmsonntag bis zum Sonntag nach Ostern steht auf der Startseite Mysterii Paschalis mit Player
+  (das Osterdatum wird jedes Jahr selbst ausgerechnet).
+  Ausprobieren: an die Adresse ?day=2027-03-25 anhängen (gilt für diesen Tab), ?day= ohne Datum setzt zurück.
+  Text und Player: assets/site.js, Abschnitt "Mysterii Paschalis".
+
+404 – DER LEERE RAUM
+  404.html im Hauptordner: GitHub Pages zeigt sie bei jeder Adresse, die es nicht gibt. Alle Pfade dort beginnen mit /.
+  "listen to the room" spielt Raumklang und ganz hinten die tiefste Rysum-Pfeife (E), die langsam atmet.

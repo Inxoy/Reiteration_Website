@@ -59,7 +59,7 @@ window.Organ=(()=>{
   /* cache: Promise → AudioBuffer, "el" (opened from the folder, file://) or null (missing → synth) */
   function load(S){if(cache.has(S.file))return cache.get(S.file);let p;
     if(local)p=new Promise(r=>{const a=new Audio();a.preload="auto";a.oncanplaythrough=()=>{a.oncanplaythrough=null;r("el")};a.onerror=()=>r(null);a.src=S.file});
-    else p=fetch(S.file).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ctx().decodeAudioData(b,ok,no))).catch(()=>null);
+    else p=fetch(S.file).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const q=ctx().decodeAudioData(b,ok,no);if(q&&q.catch)q.catch(()=>{})})).catch(()=>null);
     cache.set(S.file,p);return p}
 
   const env=(g,t,to,dur)=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(to,t+dur)};
@@ -130,7 +130,7 @@ window.Organ=(()=>{
     still=Math.abs(wind.W-w0)<.0005&&!busy?still+1:0;setTimeout(loop,still>20?250:33)})();
 
   /* the wind box */
-  const box=document.createElement("div");box.id="wind";box.setAttribute("role","group");box.setAttribute("aria-label","organ wind");
+  const box=document.createElement("div");box.id="wind";box.dataset.keep="";box.setAttribute("role","group");box.setAttribute("aria-label","organ wind");
   box.innerHTML='<span class="wl">wind</span><span class="wg" aria-hidden="true"></span>'+
     ["scroll","voice","steady"].map(m=>`<button type="button" data-m="${m}" aria-pressed="false" title="${{scroll:"top of the page = full wind, bottom = no wind",voice:"blow or sing into the microphone",steady:"full, steady wind"}[m]}">${m}</button>`).join("")+
     '<span class="ws" aria-live="polite"></span><button type="button" class="mt" aria-expanded="false" aria-controls="mini" title="play the pipes from any page">pipes</button>'+
@@ -188,7 +188,7 @@ window.Organ=(()=>{
   const smooth=a=>Float32Array.from(a,(_,i)=>{let s=0,n=0;for(let k=-3;k<=3;k++){const j=i+k;if(j>=0&&j<a.length){const w=4-Math.abs(k);s+=a[j]*w;n+=w}}return s/n});
 
   let lb=null,line=null,lbs=null;
-  function ui(){if(lb)return;lb=$("lb");if(!lb)return;line=document.createElement("div");line.id="lbscan";line.setAttribute("aria-hidden","true");
+  function ui(){if(lb&&lb.isConnected)return;lb=$("lb");if(!lb)return;line=document.createElement("div");line.id="lbscan";line.setAttribute("aria-hidden","true");
     lbs=document.createElement("span");lbs.id="lbs";lb.append(line,lbs)}
   function score(img){ctx();ui();const read1=read(img)||fake(img.currentSrc||img.src),picks=choose(read1),t0=ac.currentTime+.08,base=.42/Math.sqrt(picks.length);
     const vs=[];let dead=false,raf=0;
@@ -230,7 +230,9 @@ window.Organ=(()=>{
     ["pointerdown","keydown","touchend"].forEach(t=>addEventListener(t,function f(){wake();if(!waiting)["pointerdown","keydown","touchend"].forEach(u=>removeEventListener(u,f,true))},true))})();
   return{n:N,wind,tickers,sp,isOn,
     get waiting(){return waiting},
-    on(f){subs.add(f);f()},
+    on(f){subs.add(f);f();return()=>subs.delete(f)},
+    /* for pages with their own sound (the empty church on the 404 page) */
+    ctx(){return ctx()},bus(){ctx();return out},voice:(S,o)=>voice(S,o),
     toggle(i){setPipe(i,!isOn(i));return isOn(i)},
     silence(){PIPES.forEach((_,i)=>setPipe(i,false))},
     move(i){if(live[i])live[i].then(v=>v&&v.at(sp.pos(i),.05))},
@@ -254,14 +256,14 @@ window.Organ=(()=>{
     mn.textContent=Organ.waiting&&n?"touch anywhere to let them sound":PIPES.filter((_,i)=>Organ.isOn(i)).map(P=>P.note).join("  ·  ")})})();
 
 /* start page: the eleven pipes, and the top view where they are moved around the listener */
-(()=>{const polys=[...document.querySelectorAll(".org polygon")],notes=$("notes");if(!polys.length)return;
+Page.add(sig=>{const polys=[...document.querySelectorAll(".org polygon")],notes=$("notes");if(!polys.length)return;
   const svg=$("spc"),dotsG=$("dots"),sp=Organ.sp,dots=[];
-  Organ.on(()=>{polys.forEach((p,i)=>{const on=Organ.isOn(i);p.classList.toggle("on",on);p.setAttribute("aria-pressed",on);if(dots[i])dots[i].classList.toggle("on",on)});
-    notes.textContent=PIPES.filter((_,i)=>Organ.isOn(i)).map(P=>P.note).join("  ·  ")});
+  sig.addEventListener("abort",Organ.on(()=>{polys.forEach((p,i)=>{const on=Organ.isOn(i);p.classList.toggle("on",on);p.setAttribute("aria-pressed",on);if(dots[i])dots[i].classList.toggle("on",on)});
+    notes.textContent=PIPES.filter((_,i)=>Organ.isOn(i)).map(P=>P.note).join("  ·  ")}));
   const hit=i=>Organ.toggle(i);
   polys.forEach((p,i)=>{p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","pipe "+(i+1)+", "+PIPES[i].note);
     p.addEventListener("click",()=>hit(i));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(i)}})});
-  addEventListener("pointerdown",()=>Organ.preload(),{once:true});
+  addEventListener("pointerdown",()=>Organ.preload(),{once:true,signal:sig});
   if(!svg)return;
   const NS="http://www.w3.org/2000/svg",RAD=100,SP=()=>sp.get();
   function draw(i){const s=SP()[i],x=Math.sin(s.a)*s.r*RAD,y=-Math.cos(s.a)*s.r*RAD;dots[i].setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}
@@ -281,8 +283,9 @@ window.Organ=(()=>{
   /* orbit: every pipe circles the listener at its own speed and direction */
   const orb=$("orbit"),w=PIPES.map(()=>(.18+Math.random()*.6)*(Math.random()<.5?-1:1));let orbit=false;
   if(orb)orb.onclick=()=>{orbit=!orbit;orb.setAttribute("aria-pressed",orbit);if(!orbit)sp.save()};
-  Organ.tickers.add(dt=>{if(!orbit)return;SP().forEach((s,i)=>{s.a+=w[i]*dt;draw(i);Organ.move(i)})});
+  const orb_t=dt=>{if(!orbit)return;SP().forEach((s,i)=>{s.a+=w[i]*dt;draw(i);Organ.move(i)})};
+  Organ.tickers.add(orb_t);sig.addEventListener("abort",()=>{Organ.tickers.delete(orb_t);if(orbit)sp.save()});
   const set=f=>{sp.set(f());dots.forEach((_,i)=>{draw(i);Organ.move(i)});sp.save()};
   const sc=$("scatter");if(sc)sc.onclick=()=>set(()=>PIPES.map(()=>({a:Math.random()*Math.PI*2,r:.12+Math.random()*.88})));
   const ar=$("arc");if(ar)ar.onclick=()=>set(sp.arc);
-})();
+});

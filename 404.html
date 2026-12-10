@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-root="/" data-bright=".3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This room is empty — Reiteration</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.jpg">
+<!-- 404: GitHub Pages shows this page for every address that does not exist.
+     All paths start with / because the page can appear at any depth (reiteration.de/a/b/c). -->
+<link rel="stylesheet" href="/assets/site.css">
+<style>#bg{background-image:url(/img/web/rysum_photos_0012.jpg);background-position:50% 20%}
+.empty{margin-top:14vh;max-width:40ch}
+.empty p{margin:0 0 1em}
+.hear{position:relative;isolation:isolate;margin-top:2.4rem;background:none;border:0;color:var(--fg);font:14px var(--f);letter-spacing:.2em;text-transform:uppercase;padding:1em 1.4em;cursor:pointer;text-shadow:0 0 8px #000}
+.hear small{color:var(--dim);letter-spacing:.05em;text-transform:none;margin-left:.6em}
+.hear::before{content:"";position:absolute;inset:-.45em -.9em;z-index:-1;pointer-events:none;background:var(--speck) 0 0/160px 160px,rgba(3,3,3,.82);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)}
+.hear[aria-pressed=true]{animation:mtb 3.2s ease-in-out infinite}
+.ways{margin-top:16vh;display:flex;gap:1.2rem 2.4rem;flex-wrap:wrap;font:13px var(--f);letter-spacing:.3em;text-transform:uppercase}
+</style>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/organ.js" defer></script>
+</head>
+<body>
+<div id="bg"></div><div class="scan"></div><div class="grain"></div>
+<main>
+  <header class="hero small">
+    <a class="crumb" href="/">← Reiteration</a>
+    <div class="brand"><img class="logo" id="eye" src="/img/logo.jpg" alt="Reiteration logo"><div id="eyemsg" role="status" hidden>Stop clicking my eye</div><h1 data-r>This room is empty</h1></div>
+    <div class="sub">404 &nbsp;/&nbsp; nothing here</div>
+  </header>
+
+  <section class="about left empty">
+    <p>Whatever was here has left its room. Only the room is left: the stone, the cold, the long sound of nothing.</p>
+    <p>Somewhere at the back one pipe is still open.</p>
+    <button type="button" class="hear" id="hear" aria-pressed="false">◌ listen to the room <small>(headphones)</small></button>
+  </section>
+
+  <nav class="ways" aria-label="ways out"><a href="/">home</a><a href="/mariia-iii/">Mariia III</a><a href="/live/">live</a><a href="/press/">press</a></nav>
+
+  <footer>
+    <span>© 2026 Reiteration</span>
+    <span class="fl"><a class="m" data-u="reiteration.booking" data-d="gmail.com"></a><a href="https://www.youtube.com/@Reiteration-t7m" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/reiteration_n/" target="_blank" rel="noopener">Instagram</a><a href="https://reiteration.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a><a href="/press/">Press</a><a href="/datenschutz/">Datenschutz</a></span>
+    <details class="imp"><summary>Impressum</summary><div>Angaben gemäß § 5 DDG<br>Christoffer Schöne<br>Storkower Straße 221<br>10367 Berlin<br>E-Mail: <a class="m" data-u="reiteration.booking" data-d="gmail.com"></a><noscript>reiteration.booking (at) gmail.com</noscript></div></details>
+  </footer>
+</main>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<script>
+/* the empty church: room tone (low, filtered noise in a long room) and one far pipe, the lowest E of Rysum,
+   breathing very slowly at the back. Only starts on the button – browsers do not allow sound before a click. */
+addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("hear");if(!b||!window.Organ)return;let on=null;
+  function start(){const ac=Organ.ctx(),bus=Organ.bus(),t=ac.currentTime;
+    const n=ac.sampleRate*6|0,buf=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=buf.getChannelData(c);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.2}
+      const f=ac.sampleRate*.5|0;for(let i=0;i<f;i++){const k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}}   /* seamless loop */
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.5;
+    const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;const hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=28;
+    const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+4);
+    /* the room breathes: a very slow swell in level */
+    const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.045;lg.gain.value=.18;lfo.connect(lg);lg.connect(g.gain);
+    src.connect(lp);lp.connect(hp);hp.connect(g);g.connect(bus);src.start();lfo.start();
+    const pipe=Organ.voice(RANK[0],{level:.09,pos:[4,1.6,-16],wet:.95,room:2,attack:7}).then(v=>{if(v&&v.lv){const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=.07;og.gain.value=.05;o.connect(og);og.connect(v.lv.gain);o.start();v.o=o}return v});
+    return{stop(){const t2=ac.currentTime;g.gain.cancelScheduledValues(t2);g.gain.setValueAtTime(g.gain.value,t2);g.gain.linearRampToValueAtTime(0,t2+2.5);
+      src.stop(t2+2.6);lfo.stop(t2+2.6);pipe.then(v=>{if(v){v.stop(2.5);if(v.o)v.o.stop(ac.currentTime+2.6)}})}}}
+  const set=x=>{b.setAttribute("aria-pressed",x);b.firstChild.textContent=x?"● the room ":"◌ listen to the room "};
+  b.onclick=()=>{if(on){on.stop();on=null;set(false)}else{on=start();set(true)}};
+  /* leaving through a link: the room fades out behind you */
+  addEventListener("pageleave",()=>{if(on){on.stop();on=null}},{once:true})});
+</script>
+</body>
+</html>
