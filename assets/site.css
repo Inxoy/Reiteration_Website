@@ -231,3 +231,15 @@ body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .paschal .pt{margin:0;font:italic 400 clamp(40px,7vw,104px)/1 var(--f);letter-spacing:-.02em;text-shadow:0 0 14px #000}
 .paschal .ps{margin:1.2rem 0 1.6rem;font:italic 400 clamp(19px,1.8vw,24px)/1.5 var(--f);color:var(--fg);text-shadow:0 0 10px #000}
 .paschal .bc{display:flex}
+/* photography: one block per night (band). Places are set in site.js ("nights"); top/height are in cqw = % of the page width */
+.night{container-type:inline-size;margin-top:24vh}
+.night:first-child{margin-top:14vh}
+.nh{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.6rem;margin-bottom:7vh}
+.nh h2{margin:0;font:italic 400 clamp(40px,7vw,104px)/.9 var(--f);letter-spacing:-.02em;text-shadow:0 0 14px #000}
+.nn,.nc{color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+.nh .ln{flex:1 1 80px;align-self:center;height:8px;background:var(--rule) left center/100% 8px no-repeat;opacity:.6}
+.comp{position:relative;display:block}
+.comp .ph{position:absolute;margin:0!important}
+/* stage light: the photo nearest the middle of the screen is lit, the others sink into the dark */
+.comp .ph img{filter:grayscale(1) brightness(calc(var(--b,.5)*1.4 - .25));transition:filter .9s,transform .8s}
+.comp .ph img:hover{filter:grayscale(1) brightness(1.15)}

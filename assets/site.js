@@ -53,6 +53,26 @@ Page.add(()=>{
 /* e-mail addresses are assembled here so spam bots can't read them from the page */
 Page.add(()=>document.querySelectorAll(".m").forEach(a=>{const e=a.dataset.u+"@"+a.dataset.d;a.href="mailto:"+e;if(!a.textContent.trim())a.textContent=e}));
 
+/* photography "nights": each band is a block (.night) with its photos placed by hand-set slots, cycled.
+   A slot is [left %, width %, gap below the photos above it (in % of the page width, negative = overlap)].
+   The first landscape photo of a night opens it big. On phones the photos zigzag down and overlap a little. */
+Page.add(sig=>{const cs=[...document.querySelectorAll(".comp")];if(!cs.length)return;
+  const SL=[[4,38,0],[50,26,14],[80,18,4],[30,34,-8],[72,24,10],[0,22,18],[56,40,6],[12,28,-4]],
+        SN=[[0,74,0],[26,74,-22]],LW=[[16,68],[32,68],[2,72]];let was=null;
+  function lay(){const narrow=innerWidth<=700;if(narrow===was)return;was=narrow;
+    cs.forEach(c=>{const R=[];let prev=-1e9,k=0,lk=0;
+      [...c.children].forEach((f,i)=>{const im=f.firstElementChild,a=im.getAttribute("height")/im.getAttribute("width"),land=a<.87;let x,w,g;
+        if(i===0&&land){x=narrow?0:7;w=narrow?100:86;g=0}
+        else if(narrow){[x,w,g]=land?[0,100,8]:SN[k++%2]}
+        else if(land){[x,w]=LW[lk++%LW.length];g=10}
+        else{[x,w,g]=SL[k++%SL.length];if(i===0){x=6;w=44}}
+        const h=w*a;let top=0;for(const r of R)if(r.x<x+w&&x<r.x+r.w)top=Math.max(top,r.y+r.h);
+        top=R.length?Math.max(top+g,prev+(narrow?0:6)):0;R.push({x,w,y:top,h});prev=top;
+        f.style.left=x+"%";f.style.width=w+"%";f.style.top=top+"cqw"});
+      c.style.height=Math.max(...R.map(r=>r.y+r.h))+"cqw"});
+    setTimeout(()=>{if(!sig.aborted)dispatchEvent(new Event("resize"))},0)}
+  lay();addEventListener("resize",lay,{signal:sig})});
+
 /* gallery layout + parallax + "lamp" brightness, and the background that gains contrast while scrolling */
 Page.add(sig=>{const bg=$("bg"),figs=[...document.querySelectorAll(".ph:not([data-fixed])")],col=R.dataset.bg==="color";let last=-1,tick=false;
   function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
