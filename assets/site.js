@@ -16,8 +16,11 @@ const Page={fns:[],ctl:null,
     for(const f of this.fns){try{f(sig)}catch(e){console.error(e)}}dispatchEvent(new Event("pageshown"))},
   stop(){if(this.ctl){dispatchEvent(new Event("pageleave"));this.ctl.abort();this.ctl=null}}};
 window.Page=Page;
-/* organ.js (loaded after this file) adds its own parts, so the first page starts once everything is read */
-document.readyState==="loading"?addEventListener("DOMContentLoaded",()=>Page.run(),{once:true}):setTimeout(()=>Page.run());
+/* organ.js (loaded after this file) adds its own parts, so the first page starts once everything is read.
+   Both files are "defer": while they run, readyState is already "interactive", so wait for DOMContentLoaded
+   (it comes after all deferred files), with "load" as a fallback; a timer here could start before organ.js. */
+{let go=false;const start=()=>{if(!go){go=true;Page.run()}};
+  if(document.readyState==="complete")setTimeout(start);else{addEventListener("DOMContentLoaded",start,{once:true});addEventListener("load",start,{once:true})}}
 
 /* ---------- Mysterii Paschalis ----------
    From Palm Sunday to the Sunday after Easter, Mysterii Paschalis appears on the start page.
