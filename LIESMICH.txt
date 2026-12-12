@@ -5,7 +5,7 @@ AUFBAU
   mariia-iii/index.html         Album "Mariia III": Albumtext, Fotogalerie, Mysterii Paschalis
   series/index.html      Fotoserien (Munition, Self-Portraits, Portraits …), jede Serie mit eigener Galerie
  press/index.html       Presse: Bio kurz/lang (EN/DE, mit Kopier-Knopf), Technical Rider, Pressefotos zum Download (img/press/: press-N.jpg = Ansicht, reiteration-press-N.jpg = Download, plus ZIP)
- photography/index.html        Band- & Livefotografie (Bandname per data-cap)
+ photography/index.html        Band- & Livefotografie, ein Block pro Band/Abend (<section class="night">)
   hellfire/index.html           Erstes Album "There's a Hellfire beyond the Darkness of your Eyes" (rot/schwarz)
   rysum/index.html              Rysum-Orgel-Plugin (frei auf GitHub; Download-Abschnitt, Text, 14 Screenshots + 10 vom 3D-Saal)
   live/index.html               Live Performance: Haltung/Philosophie, vergangene Auftritte, Fotos, Booking
@@ -44,6 +44,11 @@ FOTOS
   Größe, Versatz, Vignette und Parallax kommen automatisch. Anklicken = volle Ansicht + das Foto wird als Orgel-Partitur gespielt,
   nochmal klicken = Zoom, Pfeiltasten/Wischen = nächstes Bild, Esc = schließen. Jede Galerie wird für sich durchgeblättert.
   Die großen Originale werden nicht zu GitHub hochgeladen (siehe .gitignore).
+  BANDFOTOS (photography): Jede Band ist ein Block <section class="night"> mit Nummer, Name und Anzahl der Fotos.
+  Neues Foto: in den <div class="gal comp"> des Blocks einfügen (und die Zahl "N frames" anpassen).
+  Neue Band: einen Block kopieren, Nummer/Name ändern. Ein Querformat als erstes Foto öffnet den Abend groß.
+  Die Plätze (groß, klein, an den Rand geschoben, leicht überlappend) setzt site.js ("nights") von selbst.
+  Bühnenlicht: das Foto in der Bildschirmmitte ist hell, die anderen versinken im Dunkel.
   KLEINE KOPIEN: Nach neuen Fotos einmal im Website-Ordner ausführen:   python tools/small-copies.py
   Das legt kleinere Kopien in img/w560/ und img/w960/ an und trägt sie (srcset) in die Galerien ein. Der Browser lädt dann
   je nach Bildschirm die kleinste noch scharfe Kopie, die Großansicht zeigt weiter das volle Foto.
