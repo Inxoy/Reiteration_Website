@@ -15,14 +15,14 @@ AUFBAU
   assets/organ.js               Orgelklang: Pfeifen + Raum (Startseite), Wind-Kasten, Fotos als Orgel-Partitur
   img/                          Bilder (img/web = Galerie, img/band = Bandfotos, img/hellfire = Gemälde)
   audio/                        orgel.mp3 (listen-Knopf auf Mariia III), audio/pipes = Pfeifentöne
-  fonts/                        IM Fell DW Pica (Open Font License)
+  fonts/                        IM Fell DW Pica (Open Font License); accents-* = ń ś ć ź dazu, aus denselben Buchstaben gebaut
 
   Die Seiten liegen in Ordnern, damit die Adressen schön sind: reiteration.de/hellfire/, reiteration.de/live/ …
   In den Unterseiten beginnen Pfade zu Bildern deshalb mit ../ (z. B. ../img/photo-01.jpg).
   Impressum und Kontakt stehen unten auf jeder Seite.
 
 TEXT ÄNDERN (Dateien mit Texteditor öffnen: VS Code, Notepad++ – nicht Word)
-  Live-Termine:   index.html, Strg+F "Madame Claude". Eine Zeile pro Auftritt:
+  Live-Termine:   index.html, Strg+F "nächster Termin". Eine Zeile pro Auftritt:
                     <li><time datetime="2026-11-09">09 Nov 2026</time><span>Madame Claude, Berlin</span></li>
   About/Bio:      index.html, Strg+F "Reiteration is the name"
   Albumtext:      mariia-iii/index.html, Strg+F "Mariia III is an album"
@@ -76,7 +76,14 @@ FOTOS ALS PARTITUR (alle Seiten mit Fotoansicht)
   öffnen die Pfeife ihres Streifens. Der Klang wandert dabei vom linken zum rechten Ohr, hohe Töne klingen von oben.
   Danach klingt der Akkord 5 Sekunden aus. Oben steht, welche Pfeifen das Foto spielt. Dauer: DUR und TAIL in organ.js.
 
+DER FEHLER (Absicht!)
+  Etwa jedes zehnte geöffnete Foto geht kaputt: der Klang setzt aus und hängt, im selben Moment zerreißt das Bild wie eine
+  beschädigte Datei. Danach ist alles wieder normal. Kein Bug. Häufigkeit: FAULT in organ.js (0 = nie, 1 = immer).
+  Ausprobieren: ?glitch=1 an die Adresse hängen (gilt für diesen Tab), ?glitch= setzt zurück.
+
 WIND (Kasten unten links)
+  In Ruhe nur eine dünne Linie: ihr heller Teil ist der Wind. Antippen öffnet scroll / voice / steady / pipes,
+  ein Klick daneben oder Esc schließt wieder.
   scroll = die Höhe auf der Seite ist der Wind: ganz oben voller Wind, ganz unten keiner. Je weiter man nach unten
            scrollt, desto leiser, dunkler, tiefer und zittriger werden die Pfeifen, unten verstummen sie
            (das gilt auch für die Foto-Partituren).
@@ -124,8 +131,15 @@ TEMPO / LEISTUNG
   - Die Orgel-Schleife läuft nur schnell, wenn etwas klingt oder sich der Wind ändert, und pausiert in verborgenen Tabs.
   - Die Körnung springt per site.js nur ca. 7-mal pro Sekunde (vorher lief eine CSS-Animation, die 60 Bilder pro Sekunde erzwang),
     und die Ebene ist nur noch etwas größer als der Bildschirm statt viermal so groß.
-  - Hintergrund und Fotos haben will-change:filter: Helligkeit und Kontrast beim Scrollen rechnet dann die Grafikkarte,
+  - Der Hintergrund hat will-change:filter: Helligkeit und Kontrast beim Scrollen rechnet dann die Grafikkarte,
     statt das Bild jedes Mal neu zu malen.
+  - Das Licht auf den Fotos ist ihre Deckkraft über Schwarz (opacity statt brightness, sieht gleich aus, kostet fast nichts).
+    Nur Fotos, die auf dem Bildschirm sind, werden beim Scrollen bewegt.
+  - KNISTERN: Der Klang hat 60 ms Reserve (latencyHint in organ.js), die Schleife jeder Pfeife wird beim Laden einmal nahtlos
+    vorbereitet (bake), Hallräume entstehen erst, wenn eine Pfeife sie braucht, und bewegte Pfeifen bekommen ca. 5-mal pro Sekunde
+    eine neue Richtung. Nach 10 Sekunden Stille schaltet sich der Klang ganz ab und beim nächsten Ton wieder an.
+  - Manche Aufnahmen haben selbst einen Knackser (z. B. pipe-06 bei 2,68 s). ls/le sind so gesetzt, dass die Schleife ihn nicht wiederholt.
+  - Das Atmen klingender Pfeifen läuft mit 9 Schritten pro Sekunde (organ.js, --br) statt mit 60 Bildern pro Sekunde.
   - Die Cursor-Spur löscht nur die Stelle, an der sie gerade war, nicht den ganzen Bildschirm.
 
 SEITENWECHSEL OHNE NEULADEN (assets/site.js, ganz unten "page changes")

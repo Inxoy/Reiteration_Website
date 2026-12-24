@@ -1,13 +1,16 @@
 /* ===== Reiteration – shared styles for every page ===== */
 @font-face{font-family:"IM Fell DW Pica";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/fell-regular.woff2) format("woff2")}
 @font-face{font-family:"IM Fell DW Pica";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/fell-italic.woff2) format("woff2")}
+/* the letters ń ś ć ź, which IM Fell does not have: made from its own n s c z and its accent */
+@font-face{font-family:"Reiteration Accents";font-style:normal;font-display:swap;src:url(../fonts/accents-regular.woff2) format("woff2");unicode-range:U+106-107,U+143-144,U+15A-15B,U+179-17A}
+@font-face{font-family:"Reiteration Accents";font-style:italic;font-display:swap;src:url(../fonts/accents-italic.woff2) format("woff2");unicode-range:U+106-107,U+143-144,U+15A-15B,U+179-17A}
 /* ===== hand-made lines and boxes =====
    No hard borders anywhere: lines are thin grainy strokes that fade out at both ends (--rule …),
    boxes are soft dark smudges with grain (.smudge-style ::before).
    The textures are small pictures in img/ui (pre-rendered – live SVG filters made scrolling slow).
    Paths start with / so they work on reiteration.de from every subpage. */
 :root{--rule:url("/img/ui/rule.png");--rule2:url("/img/ui/rule2.png");--rule-hi:url("/img/ui/rule-hi.png");--rule-u:url("/img/ui/rule-u.png");--speck:url("/img/ui/speck.png");--noise:url("/img/ui/noise.png")}
-:root{--bg:#050505;--fg:#d9d6cf;--dim:#77746e;--acc:var(--fg);--f:"IM Fell DW Pica",Georgia,"Times New Roman",serif;--d:0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#050505;--fg:#d9d6cf;--dim:#9d9990;--acc:var(--fg);--f:"IM Fell DW Pica","Reiteration Accents",Georgia,"Times New Roman",serif;--d:0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -39,6 +42,7 @@ section{margin-top:18vh}
 h1{font:italic 400 clamp(64px,16vw,230px)/.85 var(--f);letter-spacing:-.04em;margin:0}
 .small h1{font-size:clamp(48px,10vw,150px);line-height:.9;letter-spacing:-.015em}
 .sub,.lab{color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+.sub,.lab,.crumb,.idx .n,.idx .k,.notes,.nn,.nc,.live time,footer{text-shadow:0 0 7px #000,0 0 3px rgba(0,0,0,.8)}
 .sub{margin-top:2rem}
 .lab{margin-bottom:1.5rem}
 
@@ -54,11 +58,14 @@ h1{font:italic 400 clamp(64px,16vw,230px)/.85 var(--f);letter-spacing:-.04em;mar
 
 /* galleries: sizes/offsets set by script, soft feathered edges + inner vignette */
 .gal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 2vw}
-.ph{margin:0 0 8vh;flex:0 0 auto;width:var(--w,30%);margin-left:var(--ml,0);margin-top:var(--mt,0);overflow:hidden;will-change:transform}
+.ph{margin:0 0 8vh;flex:0 0 auto;width:var(--w,30%);margin-left:var(--ml,0);margin-top:var(--mt,0);overflow:hidden;background:#000}
 .ph.wide{width:100%;margin-left:0}
-.ph img{display:block;width:100%;height:auto;cursor:zoom-in;filter:grayscale(1) brightness(var(--b,.5));transition:filter .6s,transform .8s;will-change:filter}
-.ph img:hover{filter:grayscale(1) brightness(1.1);transform:scale(1.03)}
-.ph,.org,.feather{--fe:17%;position:relative;
+.ph img{display:block;width:100%;height:auto;cursor:zoom-in;filter:grayscale(1);opacity:var(--b,.5);transition:opacity .6s,filter .6s,transform .8s}
+/* the light on a photo is its opacity over black: looks like brightness, but the graphics card does it almost for free */
+/* only photos near the screen get their own layer on the graphics card (class set in site.js) */
+.ph.near{will-change:transform}.ph.near img{will-change:opacity}
+.ph img:hover{filter:grayscale(1) brightness(1.1);opacity:1;transform:scale(1.03)}
+.ph,.org,.feather,.pp .ph img{--fe:17%;position:relative;
   -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.35) calc(var(--fe)*.3),rgba(0,0,0,.8) calc(var(--fe)*.65),#000 var(--fe),#000 calc(100% - var(--fe)),rgba(0,0,0,.8) calc(100% - var(--fe)*.65),rgba(0,0,0,.35) calc(100% - var(--fe)*.3),transparent);mask-composite:intersect}
 .ph::after,.org::after,.feather::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
@@ -73,8 +80,8 @@ h1{font:italic 400 clamp(64px,16vw,230px)/.85 var(--f);letter-spacing:-.04em;mar
 .org svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .org polygon{fill:#fff;fill-opacity:0;cursor:pointer;outline:none;transition:fill-opacity .4s}
 .org polygon:hover,.org polygon:focus-visible{fill-opacity:.07}
-.org polygon.on{animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{0%,100%{fill-opacity:.14}50%{fill-opacity:.3}}
+/* sounding pipes breathe: --br goes 0…1…0, set about 9 times a second by organ.js (a CSS animation would redraw 60 times a second) */
+.org polygon.on{transition:none;fill-opacity:calc(.14 + .16*var(--br,.5))}
 .notes{margin-top:1rem;min-height:1.6em;color:var(--dim);letter-spacing:.3em;font-size:13px;text-transform:uppercase}
 
 /* lists (live dates, performances) */
@@ -127,7 +134,7 @@ footer .fl{display:flex;gap:1.4rem;flex-wrap:wrap}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:5vh 2vw}
 .shots .ph{width:100%;margin:0;--fe:2.5%}
 .shots .ph.first{grid-column:1/-1}
-.shots .ph img{filter:brightness(.8)}
+.shots .ph img{filter:brightness(.8);opacity:1}
 .shots .ph img:hover{filter:brightness(1.05);transform:none}
 .shots .ph::after{background:radial-gradient(ellipse 90% 90% at 50% 50%,transparent 70%,rgba(0,0,0,.35) 100%)}
 .shots figcaption{position:absolute;left:3%;bottom:2.5%;color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:11px;text-shadow:0 0 8px #000;pointer-events:none;z-index:2}
@@ -143,9 +150,11 @@ footer .fl{display:flex;gap:1.4rem;flex-wrap:wrap}
 .space{margin-top:3.2rem;width:min(100%,430px)}
 .space .lab{margin-bottom:.8rem}
 .hint2{margin:0 0 1rem;font:italic 400 clamp(17px,1.5vw,20px)/1.45 var(--f);color:var(--fg);text-shadow:0 0 10px #000}
-#spc{display:block;width:100%;height:auto;touch-action:none;overflow:visible;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25) 60%,transparent 72%)}
-#spc .ring{fill:none;stroke:var(--dim);stroke-width:.5;stroke-dasharray:1 2.5}
-#spc .ax{stroke:#3a3735;stroke-width:.4}
+.spw{position:relative}
+#spr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+#spc{position:relative;display:block;width:100%;height:auto;touch-action:none;overflow:visible;will-change:transform;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25) 60%,transparent 72%)}
+#spr .ring{fill:none;stroke:var(--dim);stroke-width:.5;stroke-dasharray:1 2.5}
+#spr .ax{stroke:#3a3735;stroke-width:.4}
 #spc .fr{fill:var(--dim);font:6px var(--f);letter-spacing:.3em;text-transform:uppercase;text-anchor:middle}
 #spc .head{fill:none;stroke:var(--fg);stroke-width:.9}
 #spc .dot{cursor:grab;outline:none}
@@ -156,21 +165,29 @@ footer .fl{display:flex;gap:1.4rem;flex-wrap:wrap}
 #spc .dot:hover circle:not(.halo),#spc .dot:focus-visible circle:not(.halo){fill:var(--fg)}
 #spc .dot:focus-visible .halo{fill-opacity:.08}
 #spc .dot.on circle:not(.halo){fill:var(--fg)}
-#spc .dot.on .halo{animation:halo 2.4s ease-in-out infinite}
+#spc .dot.on .halo{fill-opacity:calc(.06 + .16*var(--br,.5))}
 #spc .dot.on text{fill:var(--fg)}
-@keyframes halo{0%,100%{fill-opacity:.06}50%{fill-opacity:.22}}
 .sbtn{display:flex;gap:1.4rem;margin-top:.8rem}
 .sbtn button,#wind button{background:none;border:0;padding:0 0 .2em;color:var(--dim);font:13px var(--f);letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
 .sbtn button:hover,#wind button:hover{color:var(--fg)}
 .sbtn button[aria-pressed=true],#wind button[aria-pressed=true]{color:var(--fg);background:var(--rule-hi) left bottom/100% 6px no-repeat}
 
 /* wind box (bottom left on every page): bellows gauge + where the wind comes from */
-#wind{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:baseline;gap:.9em;isolation:isolate;
+#wind{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:center;gap:.9em;isolation:isolate;
   padding:.55em 1em;font:12px var(--f);letter-spacing:.25em;text-transform:uppercase;color:var(--dim)}
 #wind .wg{color:var(--fg);letter-spacing:0;font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace}
 #wind button{font-size:12px;letter-spacing:.25em}
 #wind .ws{text-transform:none;letter-spacing:.1em;color:var(--fg);min-width:0}
 #wind .ws:empty{display:none}
+/* at rest: a thin line, bright as far as the wind reaches */
+#wind .wo{display:flex;align-items:center;gap:.9em;padding:.5em 0;min-height:32px}
+#wind .wt{position:relative;width:clamp(56px,7vw,96px);height:8px;background:var(--rule) left center/100% 8px no-repeat}
+#wind .wt i{position:absolute;inset:0 auto 0 0;width:calc(var(--w,1)*100%);background:var(--rule-hi) left center/100% 8px no-repeat}
+#wind .wn.on{color:var(--fg);animation:mtb 2.4s ease-in-out infinite}
+#wind .wb{display:none;align-items:baseline;gap:inherit}
+#wind.open .wb{display:flex}#wind.open .wt,#wind.open .wn{display:none}
+#wind:not(.open)::before{inset:-.5em -1.6em}
+@media(max-width:400px){#wind.open .wl{display:none}}
 body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .lbo #wind{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 @media(max-width:640px){#wind{bottom:calc(62px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));gap:.6em;padding:.45em .7em;letter-spacing:.12em}
@@ -180,13 +197,15 @@ body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 /* photo score: the reading line moving across the photo, and the pipes it opens */
 #lbscan{position:fixed;width:5px;margin-left:-2px;pointer-events:none;opacity:0;z-index:2;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 50%,transparent);filter:blur(.5px);
   -webkit-mask-image:var(--noise),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:var(--noise),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;mask-size:90px 90px,100% 100%;-webkit-mask-size:90px 90px,100% 100%}
+/* the fault: a broken copy of the photo, drawn over it for a moment (organ.js) */
+#lbfault{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #lbs{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:var(--dim);font:14px var(--f);letter-spacing:.25em;white-space:pre;pointer-events:none}
 @media(max-width:640px){#lbs{top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));font-size:12px}}
 
 /* pipe panel (opens from "pipes" in the wind box): the eleven pipes, playable on every page */
 #wind .mt{color:var(--fg);margin-left:.4em}
 #wind .mt.on{animation:mtb 2.4s ease-in-out infinite}
-@keyframes mtb{0%,100%{color:var(--dim)}50%{color:var(--fg)}}
+@keyframes mtb{0%,100%{opacity:.5}50%{opacity:1}}
 #mini{position:absolute;left:-1px;bottom:calc(100% + 8px);width:max(100%,300px);isolation:isolate;padding:.9em 1.1em 1em;text-transform:none;letter-spacing:.1em}
 #mini[hidden]{display:none}
 .lbo #mini{bottom:auto;top:calc(100% + 8px)}
@@ -196,8 +215,8 @@ body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 #mini .mpi i{display:block;width:min(100%,14px);height:var(--h);background:linear-gradient(90deg,#3d3a36,#a19c93 45%,#57534d);opacity:.55;transition:opacity .4s;
   clip-path:polygon(0 0,100% 0,100% 72%,70% 100%,30% 100%,0 72%)}
 #mini .mpi:hover i,#mini .mpi:focus-visible i{opacity:.85}
-#mini .mpi.on i{opacity:1;animation:pipeb 2.4s ease-in-out infinite}
-@keyframes pipeb{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) drop-shadow(0 0 6px rgba(255,255,255,.5))}}
+#mini .mpi.on i{filter:brightness(1.45);animation:pipeb 2.4s ease-in-out infinite}
+@keyframes pipeb{0%,100%{opacity:.65}50%{opacity:1}}
 #mini .mn{margin-top:.7em;min-height:1.3em;color:var(--dim);font-size:11px;letter-spacing:.2em}
 @media(max-width:640px){#mini{width:calc(100vw - 24px)}}
 
@@ -241,5 +260,5 @@ body:has(#snd) #wind{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .comp{position:relative;display:block}
 .comp .ph{position:absolute;margin:0!important}
 /* stage light: the photo nearest the middle of the screen is lit, the others sink into the dark */
-.comp .ph img{filter:grayscale(1) brightness(calc(var(--b,.5)*1.4 - .25));transition:filter .9s,transform .8s}
-.comp .ph img:hover{filter:grayscale(1) brightness(1.15)}
+.comp .ph img{filter:grayscale(1) brightness(1.15);opacity:calc((var(--b,.5)*1.4 - .25)/1.15);transition:opacity .9s,transform .8s}
+.comp .ph img:hover{filter:grayscale(1) brightness(1.15);opacity:1}

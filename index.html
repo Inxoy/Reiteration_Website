@@ -30,11 +30,12 @@
 .idx a:last-child{background:var(--rule) left top/100% 8px no-repeat,var(--rule2) left bottom/100% 8px no-repeat}
 .idx a:hover{padding-left:1.2rem;background:var(--rule-hi) left top/100% 8px no-repeat,radial-gradient(ellipse 60% 70% at 18% 50%,rgba(0,0,0,.6),transparent 75%)}
 .idx a:last-child:hover{background:var(--rule-hi) left top/100% 8px no-repeat,var(--rule2) left bottom/100% 8px no-repeat,radial-gradient(ellipse 60% 70% at 18% 50%,rgba(0,0,0,.6),transparent 75%)}
-.idx .n{color:var(--dim);font-size:13px;letter-spacing:.3em}
+.idx .n{color:#c9c4ba;font-size:13px;letter-spacing:.3em}
 .idx .t{font:italic 400 clamp(30px,5.4vw,76px)/1.05 var(--f);letter-spacing:-.02em}
-.idx .k{grid-column:2;margin-top:.6rem;color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+.idx .k{grid-column:2;margin-top:.6rem;color:#b5b0a6;letter-spacing:.3em;text-transform:uppercase;font-size:12px}
 .idx a.hf:hover .t{color:#e2262c}
 @media(max-width:600px){.idx a{grid-template-columns:2.6rem 1fr}}
+.live .lst{background:none}.live .lst:hover{background:var(--rule-hi) left bottom/100% 6px no-repeat}.live .soon{font-size:.6em;color:var(--dim)}
 </style>
 <script src="assets/site.js" defer></script>
 <script src="assets/organ.js" defer></script>
@@ -90,13 +91,18 @@ addEventListener("DOMContentLoaded",()=>{const bs=[...document.querySelectorAll(
     <div class="space" id="space">
       <div class="lab">space &nbsp;·&nbsp; headphones</div>
       <p class="hint2">Drag the pipes around your head. Each one sounds from where you leave it.</p>
-      <svg id="spc" viewBox="-110 -110 220 220" role="group" aria-label="the pipes around the listener, seen from above">
+      <div class="spw">
+      <!-- the rough rings are a picture of their own behind the pipes, so they are not drawn again while the pipes glow or move -->
+      <svg id="spr" viewBox="-110 -110 220 220" aria-hidden="true">
         <defs><filter id="rough" x="-.1" y="-.1" width="1.2" height="1.2"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
         <g filter="url(#rough)"><circle class="ring" r="100"/><circle class="ring" r="50"/><line class="ax" x1="0" y1="-96" x2="0" y2="96"/><line class="ax" x1="-96" y1="0" x2="96" y2="0"/></g>
+      </svg>
+      <svg id="spc" viewBox="-110 -110 220 220" role="group" aria-label="the pipes around the listener, seen from above">
         <text class="fr" y="-104">front</text>
         <g class="head" aria-hidden="true"><path d="M-3.2,-6.6 L0,-12 L3.2,-6.6"/><circle r="7"/><path d="M-7,-2.5 q-3,2.5 0,5 M7,-2.5 q3,2.5 0,5"/></g>
         <g id="dots"></g>
       </svg>
+      </div>
       <div class="sbtn"><button type="button" id="orbit" aria-pressed="false">orbit</button><button type="button" id="scatter">scatter</button><button type="button" id="arc">arc</button></div>
     </div>
   </section>
@@ -119,8 +125,10 @@ addEventListener("DOMContentLoaded",()=>{const bs=[...document.querySelectorAll(
 
   <section class="live" id="live">
     <div class="lab">live</div>
+    <!-- nächster Termin: hier eintragen, solange es keinen gibt steht der letzte Auftritt da -->
     <ul>
-      <li><span>More soon.</span></li>
+      <li><a class="lst" href="live/">Madame Claude</a><time datetime="2026-11-09">last performance · 9 Nov 2026 · Berlin</time></li>
+      <li><span class="soon">More soon.</span></li>
     </ul>
   </section>
 

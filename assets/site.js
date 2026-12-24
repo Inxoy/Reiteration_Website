@@ -90,17 +90,20 @@ Page.add(sig=>{const bg=$("bg"),figs=[...document.querySelectorAll(".ph:not([dat
   /* positions of the photos are measured only on load/resize (page coordinates), so scrolling never forces a re-layout */
   const scan=document.querySelector(".scan");let H=0,M=1;
   function measure(){H=innerHeight;M=Math.max(1,R.scrollHeight-H);for(const f of figs){f.style.transform="";f._y=0}
-    for(const f of figs){const r=f.getBoundingClientRect();f._c=r.top+scrollY+r.height/2;f._b=-1}}
+    for(const f of figs){const r=f.getBoundingClientRect();f._c=r.top+scrollY+r.height/2;f._h=r.height/2;f._b=-1;f._t=null}}
   function frame(){tick=false;const vh=H,sy=scrollY,d=Math.min(1,Math.max(0,sy/M));
     /* background contrast changes in small steps only – every change repaints the whole background */
     if(bg&&Math.abs(d-last)>=.02){last=d;if(scan)scan.style.opacity=(d*.5).toFixed(3);
       bg.style.filter=(col?"":"grayscale(1) ")+`brightness(${(b0+d*.1).toFixed(3)}) contrast(${(1+d*.9).toFixed(3)})`}
-    for(const f of figs){const off=f._c-sy-vh/2;if(Math.abs(off)>vh*1.6)continue;
-      const y=-off*f._s;f.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;
+    for(const f of figs){const off=f._c-sy-vh/2;const near=Math.abs(off)<vh*1.6;if(near!==f._n){f._n=near;f.classList.toggle("near",near)}const y=-off*f._s;
+      /* only photos on the screen (plus a margin) move and change their light */
+      if(Math.abs(off+y)>vh*.5+f._h+140&&f._b>=0)continue;
+      const t=y.toFixed(1);if(t!==f._t){f._t=t;f.style.transform=`translate3d(0,${t}px,0)`}
       const dist=Math.min(1,Math.abs(off+y)/(vh*.7)),b=Math.round((.3+.7*Math.pow(1-dist,1.3))*20)/20;
-      if(b!==f._b){f._b=b;f.style.setProperty("--b",b)}}}
+      if(b!==f._b){f._b=b;f.firstElementChild.style.setProperty("--b",b)}}}
   addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true,signal:sig});
-  const re=()=>{if(sig.aborted)return;measure();last=-1;frame()};addEventListener("resize",re,{signal:sig});addEventListener("load",re,{signal:sig});
+  /* many photos finish loading at the same time: measure once per frame, not once per photo */
+  let rq=0;const re=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;if(sig.aborted)return;measure();last=-1;frame()})};addEventListener("resize",re,{signal:sig});addEventListener("load",re,{signal:sig});
   document.querySelectorAll(".ph img").forEach(im=>{if(!im.complete)im.addEventListener("load",re,{once:true})});
   re();if(document.fonts)document.fonts.ready.then(re)});
 

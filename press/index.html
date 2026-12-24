@@ -31,8 +31,8 @@
 .rider small{display:block;margin-top:.3rem;font:16px/1.5 var(--f);font-style:normal;color:var(--dim)}
 .note{max-width:62ch;font-size:clamp(17px,1.6vw,20px);text-shadow:0 0 10px #000}
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:6vh 3vw}
-.pp .ph{width:100%;margin:0;--fe:6%;overflow:visible;-webkit-mask-image:none;mask-image:none}
-.pp .ph img{filter:grayscale(1) brightness(.85)}
+.pp .ph{width:100%;margin:0;overflow:visible;background:none;-webkit-mask-image:none;mask-image:none}
+.pp .ph img{--fe:6%;filter:grayscale(1) brightness(.85);opacity:1}
 .pp .ph[data-col] img{filter:brightness(.85)}
 .pp .ph img:hover{filter:grayscale(1) brightness(1.05);transform:none}
 .pp .ph[data-col] img:hover{filter:brightness(1.05)}
