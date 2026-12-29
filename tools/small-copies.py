@@ -19,7 +19,7 @@ except ImportError:
     sys.exit("Pillow is missing: python -m pip install pillow")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["photography", "mariia-iii", "live", "rysum", "press", "hellfire"]
+PAGES = ["photography", "mariia-iii", "live", "rysum", "photosuite", "press", "hellfire"]
 WIDTHS = [560, 960]
 QUALITY = 80
 FIG = re.compile(r'(<figure class="ph[^"]*"[^>]*>\s*)<img ([^>]*)>')

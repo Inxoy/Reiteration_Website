@@ -8,6 +8,7 @@ AUFBAU
  photography/index.html        Band- & Livefotografie, ein Block pro Band/Abend (<section class="night">)
   hellfire/index.html           Erstes Album "There's a Hellfire beyond the Darkness of your Eyes" (rot/schwarz)
   rysum/index.html              Rysum-Orgel-Plugin (frei auf GitHub; Download-Abschnitt, Text, 14 Screenshots + 10 vom 3D-Saal)
+  photosuite/index.html         Reiteration Photo Suite: Text und Bilder aus dem Programm (img/photosuite/; Farbfotos: class="ph col")
   live/index.html               Live Performance: Haltung/Philosophie, vergangene Auftritte, Fotos, Booking
   recommendations/index.html    Empfehlungen (Spiele, Musik, Videos …)
   assets/site.css               Aussehen, für alle Seiten gemeinsam
